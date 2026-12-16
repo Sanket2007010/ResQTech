@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../../screens/Emergency_tab/auth_screen.dart';
 
 class TeacherDrawer extends StatefulWidget {
+  const TeacherDrawer({super.key});
+
   @override
   _TeacherDrawerState createState() => _TeacherDrawerState();
 }

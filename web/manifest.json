@@ -1,11 +1,11 @@
 {
-    "name": "emergency_alert_app",
-    "short_name": "emergency_alert_app",
+    "name": "ResQTech",
+    "short_name": "ResQTech",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#102441",
+    "theme_color": "#102441",
+    "description": "Local emergency drills and preparedness learning.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

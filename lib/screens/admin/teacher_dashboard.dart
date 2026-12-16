@@ -4,6 +4,8 @@ import 'package:emergency_alert_app/screens/admin/teacher_drawer.dart';
 import 'package:flutter/material.dart';
 
 class TeacherDashboard extends StatefulWidget {
+  const TeacherDashboard({super.key});
+
   @override
   State<TeacherDashboard> createState() => _TeacherDashboardState();
 }
@@ -257,7 +259,7 @@ class _TeacherDashboardState extends State<TeacherDashboard> {
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.grey.withOpacity(0.1),
+                      color: Colors.grey.withValues(alpha: 0.1),
                       blurRadius: 8,
                       spreadRadius: 2,
                     ),
@@ -430,7 +432,7 @@ class _TeacherDashboardState extends State<TeacherDashboard> {
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.grey.withOpacity(0.1),
+                              color: Colors.grey.withValues(alpha: 0.1),
                               blurRadius: 8,
                               spreadRadius: 1,
                             ),
@@ -539,7 +541,7 @@ Widget _statCard({
       borderRadius: BorderRadius.circular(16),
       boxShadow: [
         BoxShadow(
-          color: color.withOpacity(0.3),
+          color: color.withValues(alpha: 0.3),
           blurRadius: 6,
           offset: const Offset(0, 2),
         ),

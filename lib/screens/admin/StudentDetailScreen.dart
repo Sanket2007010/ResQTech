@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use, use_key_in_widget_constructors, file_names
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:emergency_alert_app/screens/admin/AIReviewScreen.dart';
+import 'package:emergency_alert_app/screens/admin/ai_review_screen.dart';
 import 'package:flutter/material.dart';
 
 class StudentDetailScreen extends StatelessWidget {
@@ -329,7 +329,7 @@ class StudentDetailScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.grey.withOpacity(0.1),
+                            color: Colors.grey.withValues(alpha: 0.1),
                             blurRadius: 8,
                             spreadRadius: 1,
                           ),
@@ -362,10 +362,10 @@ class StudentDetailScreen extends StatelessWidget {
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: progressColor.withOpacity(0.1),
+                                    color: progressColor.withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
-                                      color: progressColor.withOpacity(0.3),
+                                      color: progressColor.withValues(alpha: 0.3),
                                       width: 1,
                                     ),
                                   ),

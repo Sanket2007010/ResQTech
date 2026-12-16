@@ -1,47 +1,79 @@
-# ResQTech — Emergency Preparedness Portfolio Demo
+# ResQTech 2.0 · Preparedness center
 
-Flutter application adapted from the collaborative [Team20_ResQTech repository](https://github.com/tejastarte001/Team20_ResQTech), source snapshot `f1f13b039a24de57e10e47e55179a2169efeffe4`. Credit belongs to the original Team 20 contributors. This copy contains a sanitized, standalone demo and the original connected-mode source with integrations removed or detached. It is not a claim of sole authorship.
+[GitHub Pages demo](https://sanket2007010.github.io/ResQTech/) · [Architecture and audit](ARCHITECTURE.md) · [Changes](CHANGELOG.md)
 
-**Educational prototype only. Not an emergency response service. No real messages or emergency dispatch.**
+ResQTech is a Flutter portfolio project for practicing emergency reporting and earthquake preparedness. This branch implements the first development milestone. The public demo follows the deployed main branch and may differ from these screenshots.
 
-## Demo features
+**Educational simulation only. No messages, dispatch, location collection or emergency service integration.**
 
-- Simulate emergency alert creation, view and delete session-local records.
-- Add and remove up to three fictional sample contacts, without collecting phone numbers.
-- Open hospital search and first-aid resources in an external browser on request.
-- Explore an earthquake preparedness module and a scored quiz with local feedback.
-- Responsive Flutter Material interface; no account or credentials needed for the default demo.
+## Try the standalone app
 
-## Technology
+1. Choose **Simulate alert**. The app records a randomly generated ID and UTC timestamp locally.
+2. Open **History**, restart the app or reload the same browser origin, then delete the simulation. Clearing app or site storage also erases history.
+3. Add up to three fictional contacts. Names stay in memory for the session.
+4. Open **Learning** to take and retry the original earthquake quiz. Hospital search and first-aid learning open external websites on request and require connectivity.
 
-Flutter, Dart, Material, URL Launcher. The original connected-mode architecture also contains Firebase Authentication, Firestore, geolocation, learning modules and teacher/student screens. These are not enabled in the public demo.
+The interface follows the system appearance initially. Use the sun or moon button to switch themes for this session. Desktop navigation switches to a bottom bar on smaller screens.
 
-## Run locally
+![Desktop dashboard in light mode](docs/desktop.png)
 
-Install a current stable Flutter SDK compatible with Dart ^3.8.1, then run:
+<img src="docs/mobile.png" width="320" alt="Phone dashboard in dark mode">
+
+Screenshots are Flutter widget renders using Roboto and Material Icons.
+
+## Architecture and stack
+
+```mermaid
+flowchart LR
+  App[Flutter Material app] --> Dashboard
+  App --> Lesson[Team 20 lesson and quiz]
+  App --> History
+  Dashboard --> Controller[HistoryController]
+  History --> Controller
+  Controller --> Repo[HistoryRepository]
+  Repo --> Local[SharedPreferencesAsync]
+  Dashboard --> Links[URL launcher]
+```
+
+Dart, Flutter Material 3, ChangeNotifier, UUID v4, shared preferences and URL Launcher power the demo. GitHub Actions builds and publishes Flutter Web.
+
+## Run and verify
+
+Tested locally with Flutter 3.35.4 and Dart 3.9.2. Run commands from the directory containing pubspec.yaml. Use an Android emulator or connected device with Flutter's Android toolchain for Android testing.
 
 ```sh
 flutter pub get
 flutter run -d chrome
-flutter test
-flutter build web --release
+# Alternatively, select an Android device from flutter devices
+flutter devices
+flutter run -d <device-id>
 ```
 
-## Publish on GitHub Pages
+```sh
+dart format lib/main.dart lib/features lib/services test
+flutter analyze
+flutter test
+flutter build web --release --base-href /ResQTech/
+```
 
-Create a repository called `ResQTech` in your account (only if authorized to redistribute the team code). Copy this folder's contents to the repository root. Push the files to the `main` branch. In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions**. Run the **Flutter portfolio demo** workflow from the Actions tab. The included workflow tests and builds Flutter Web with the repository's base path and publishes the build artifact. The final URL is displayed by the deployment job. A conventional project URL is `https://YOUR_USERNAME.github.io/ResQTech/`.
+Unit tests use a test preferences implementation and real JSON serialization. Widget tests exercise simulations, quiz scoring, contacts, theme switching and navigation. For a device smoke test, save a simulation, close and reopen the app, verify the same short ID, delete it, and restart again. Also verify behavior with network access disabled after loading.
 
-## Original connected mode (optional; not deployment-ready)
+## Backend configuration
 
-`lib/main_connected.dart` preserves the original Firebase-based app flow. It is deliberately not used for the public demo. To develop this mode, configure a new Firebase project you control, enable only needed authentication providers, supply your own web/Android Firebase options with `--dart-define` (`FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_PROJECT_ID`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_AUTH_DOMAIN`), and configure platform-specific sign-in credentials locally. For Android, add your own `android/app/google-services.json` if required. Configure and audit Firestore access rules, role assignment, data consent and backend services before any use; no production rules are provided here. Never deploy the connected mode with real student or emergency data without review. First-aid content and other legacy screens are not medically or operationally validated.
+The default entry point needs no server, secrets or Firebase account. There is no Node backend to configure in this milestone. The [architecture notes](ARCHITECTURE.md) describe the proposed API and roles.
 
-## Security and cleanup
+The original connected prototype remains separate in `lib/main_connected.dart`. To explore it in isolation, use your own Firebase project, sandbox data and reviewed access rules. See `lib/firebase_options.dart` for the compile-time settings. Supply your own platform sign-in configuration and Android google-services.json if required. Never commit credentials or place server secrets in a Flutter build. The connected screens and their educational material have not been validated for real use.
 
-- Removed original Firebase project settings, Google sign-in client ID, Google Maps key, Gemini/Groq keys and team's cloud function URLs.
-- Removed SMS/WhatsApp sending code and false message-delivery claims.
-- Replaced direct hospital API integration with an external map search and AI review with deterministic quiz feedback.
-- Default demo stores only fictional contacts and simulation records in memory; nothing is uploaded.
-- Added local config ignores and a GitHub Pages workflow. Original owners should revoke/rotate exposed credentials; cleaning this snapshot does not remove keys from the original repository or history.
+## Deployment
+
+Keep GitHub Pages configured to use GitHub Actions. After review and approval, merging into main triggers the existing **Flutter portfolio demo** workflow. It resolves dependencies, tests, builds using the repository base path and deploys build/web. Check the workflow and the demo URL after deployment. Avoid manually dispatching a feature branch because the workflow also supports manual publication.
+
+## Limitations and roadmap
+
+Preferences hold small, non-sensitive practice logs. They can be cleared and are unsuitable for confidential data or critical delivery. Simultaneous tabs may overwrite each other's changes. Web cold starts can require connectivity. Android device behavior and live Pages deployment need independent verification.
+
+Next priorities are the full dashboard redesign, cached USGS radar, consent-based reporting and passport, branching training, command tools and an optional backend. Mesh, image assessment, family check-ins and additional languages remain planned. No live data or delivery is simulated as confirmed.
+
 
 ## Credits and licensing
 
@@ -49,6 +81,4 @@ Original team repository: https://github.com/tejastarte001/Team20_ResQTech
 
 No standalone license was found in the uploaded snapshot. Confirm redistribution permission with the original team before publishing. If you contributed to Team 20, describe your actual contribution accurately in your resume and here. The ZIP snapshot does not contain Git commit history; use an authorized fork if preserving Git history is important. No author or contribution is inferred from the ZIP.
 
-## Validation status
-
-Source-level checks and credential-pattern scanning were performed when preparing this snapshot. Flutter SDK was unavailable in that environment, so compilation, widget tests and live deployment have not been verified. Run the included workflow and inspect its results before advertising a live demo.
+Flutter application adapted from the collaborative [Team20_ResQTech repository](https://github.com/tejastarte001/Team20_ResQTech), source snapshot `f1f13b039a24de57e10e47e55179a2169efeffe4`. Credit belongs to the original Team 20 contributors. This copy contains a sanitized, standalone demo and the original connected-mode source with integrations removed or detached. It is not a claim of sole authorship.

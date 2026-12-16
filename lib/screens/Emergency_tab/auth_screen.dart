@@ -1,6 +1,6 @@
 import 'package:emergency_alert_app/screens/admin/teacher_dashboard.dart';
 import 'package:emergency_alert_app/screens/home_page.dart';
-import 'package:emergency_alert_app/screens/Emergency_tab/profileSetup_screen.dart';
+import 'package:emergency_alert_app/screens/Emergency_tab/profile_setup_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -9,6 +9,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/scheduler.dart';
 
 class AuthScreen extends StatefulWidget {
+  const AuthScreen({super.key});
+
   @override
   _AuthScreenState createState() => _AuthScreenState();
 }
@@ -324,7 +326,7 @@ Future<void> _navigateBasedOnProfile({required bool isGoogleSignIn}) async {
                                     'Your safety is our priority',
                                     style: theme.textTheme.bodyMedium?.copyWith(
                                       color: theme.colorScheme.onSurface
-                                          .withOpacity(0.7),
+                                          .withValues(alpha: 0.7),
                                     ),
                                   ),
                                   SizedBox(height: 32),
@@ -360,7 +362,7 @@ Future<void> _navigateBasedOnProfile({required bool isGoogleSignIn}) async {
                                     textAlign: TextAlign.center,
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: theme.colorScheme.onSurface
-                                          .withOpacity(0.6),
+                                          .withValues(alpha: 0.6),
                                     ),
                                   ),
                                 ],

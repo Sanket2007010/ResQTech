@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use, unnecessary_brace_in_string_interps, file_names
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:emergency_alert_app/screens/Learning_tab/QuizPage.dart';
+import 'package:emergency_alert_app/screens/Learning_tab/quiz_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
@@ -238,7 +238,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: widget.module.color.withOpacity(0.3),
+              color: widget.module.color.withValues(alpha: 0.3),
               blurRadius: 10,
               offset: Offset(0, 4),
             ),
@@ -302,7 +302,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                             child: Icon(
                               Icons.auto_awesome,
                               size: 180,
-                              color: Colors.white.withOpacity(0.1),
+                              color: Colors.white.withValues(alpha: 0.1),
                             ),
                           ),
                           Positioned(
@@ -311,7 +311,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                             child: Icon(
                               Icons.star,
                               size: 120,
-                              color: Colors.white.withOpacity(0.1),
+                              color: Colors.white.withValues(alpha: 0.1),
                             ),
                           ),
                           Center(
@@ -323,15 +323,15 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                                   decoration: BoxDecoration(
                                     gradient: LinearGradient(
                                       colors: [
-                                        Colors.white.withOpacity(0.3),
-                                        Colors.white.withOpacity(0.1),
+                                        Colors.white.withValues(alpha: 0.3),
+                                        Colors.white.withValues(alpha: 0.1),
                                       ],
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                     ),
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                      color: Colors.white.withOpacity(0.5),
+                                      color: Colors.white.withValues(alpha: 0.5),
                                       width: 3,
                                     ),
                                   ),
@@ -351,7 +351,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                                     shadows: [
                                       Shadow(
                                         blurRadius: 10,
-                                        color: Colors.black.withOpacity(0.3),
+                                        color: Colors.black.withValues(alpha: 0.3),
                                       ),
                                     ],
                                   ),
@@ -365,7 +365,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                                     Text(
                                       'Video Learning Adventure',
                                       style: TextStyle(
-                                        color: Colors.white.withOpacity(0.9),
+                                        color: Colors.white.withValues(alpha: 0.9),
                                         fontSize: 18,
                                         fontFamily: 'ComicNeue',
                                       ),
@@ -432,7 +432,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
         borderRadius: BorderRadius.circular(25),
         boxShadow: [
           BoxShadow(
-            color: Colors.orange.withOpacity(0.4),
+            color: Colors.orange.withValues(alpha: 0.4),
             blurRadius: 15,
             offset: Offset(0, 5),
           ),
@@ -457,7 +457,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                         shadows: [
                           Shadow(
                             blurRadius: 5,
-                            color: Colors.black.withOpacity(0.2),
+                            color: Colors.black.withValues(alpha: 0.2),
                           ),
                         ],
                       ),
@@ -468,7 +468,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                 Text(
                   widget.module.description,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 16,
                     height: 1.4,
                   ),
@@ -480,10 +480,10 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
           Container(
             padding: EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.3),
+              color: Colors.white.withValues(alpha: 0.3),
               shape: BoxShape.circle,
               border: Border.all(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 width: 2,
               ),
             ),
@@ -502,12 +502,12 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
         borderRadius: BorderRadius.circular(25),
         boxShadow: [
           BoxShadow(
-            color: Colors.blue.withOpacity(0.1),
+            color: Colors.blue.withValues(alpha: 0.1),
             blurRadius: 15,
             offset: Offset(0, 5),
           ),
         ],
-        border: Border.all(color: Colors.blue.withOpacity(0.2), width: 2),
+        border: Border.all(color: Colors.blue.withValues(alpha: 0.2), width: 2),
       ),
       child: Row(
         children: [
@@ -521,12 +521,12 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     colors: [
-                      widget.module.color.withOpacity(0.2),
-                      widget.module.color.withOpacity(0.1),
+                      widget.module.color.withValues(alpha: 0.2),
+                      widget.module.color.withValues(alpha: 0.1),
                     ],
                   ),
                   border: Border.all(
-                    color: widget.module.color.withOpacity(0.3),
+                    color: widget.module.color.withValues(alpha: 0.3),
                     width: 3,
                   ),
                 ),
@@ -653,7 +653,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
               borderRadius: BorderRadius.circular(15),
               boxShadow: [
                 BoxShadow(
-                  color: widget.module.color.withOpacity(0.3),
+                  color: widget.module.color.withValues(alpha: 0.3),
                   blurRadius: 8,
                   offset: Offset(0, 3),
                 ),
@@ -682,7 +682,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: widget.module.color.withOpacity(0.3),
+                color: widget.module.color.withValues(alpha: 0.3),
                 width: 2,
               ),
               boxShadow: [
@@ -733,14 +733,14 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
               ),
               borderRadius: BorderRadius.circular(25),
               border: isCompleted
-                  ? Border.all(color: Colors.green.withOpacity(0.5), width: 3)
+                  ? Border.all(color: Colors.green.withValues(alpha: 0.5), width: 3)
                   : Border.all(
-                      color: widget.module.color.withOpacity(0.2),
+                      color: widget.module.color.withValues(alpha: 0.2),
                       width: 2,
                     ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 10,
                   offset: Offset(0, 4),
                 ),
@@ -769,7 +769,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                       BoxShadow(
                         color:
                             (isCompleted ? Colors.green : widget.module.color)
-                                .withOpacity(0.3),
+                                .withValues(alpha: 0.3),
                         blurRadius: 8,
                         offset: Offset(0, 3),
                       ),
@@ -808,8 +808,8 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                             ),
                             decoration: BoxDecoration(
                               color: isCompleted
-                                  ? Colors.green.withOpacity(0.2)
-                                  : widget.module.color.withOpacity(0.1),
+                                  ? Colors.green.withValues(alpha: 0.2)
+                                  : widget.module.color.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
@@ -832,7 +832,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.green.withOpacity(0.2),
+                                color: Colors.green.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Row(
@@ -862,7 +862,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.1),
+                              color: Colors.black.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -923,7 +923,7 @@ class _AdventureDetailPageState extends State<AdventureDetailPage> {
                       BoxShadow(
                         color:
                             (isCompleted ? Colors.green : widget.module.color)
-                                .withOpacity(0.4),
+                                .withValues(alpha: 0.4),
                         blurRadius: 10,
                         offset: Offset(0, 4),
                       ),
@@ -1087,7 +1087,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage>
                     icon: Container(
                       padding: EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: widget.moduleColor.withOpacity(0.3),
+                        color: widget.moduleColor.withValues(alpha: 0.3),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
@@ -1140,7 +1140,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage>
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.green.withOpacity(0.5),
+                              color: Colors.green.withValues(alpha: 0.5),
                               blurRadius: 10,
                               offset: Offset(0, 3),
                             ),
@@ -1264,7 +1264,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage>
                         Chewie(controller: _chewieController!),
                         if (_videoCompleted)
                           Container(
-                            color: Colors.black.withOpacity(0.7),
+                            color: Colors.black.withValues(alpha: 0.7),
                             child: Center(
                               child: ScaleTransition(
                                 scale: _scaleAnimation,
@@ -1278,7 +1278,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage>
                                     borderRadius: BorderRadius.circular(30),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.green.withOpacity(0.5),
+                                        color: Colors.green.withValues(alpha: 0.5),
                                         blurRadius: 20,
                                         offset: Offset(0, 10),
                                       ),
@@ -1361,7 +1361,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage>
                         Container(
                           padding: EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: widget.moduleColor.withOpacity(0.3),
+                            color: widget.moduleColor.withValues(alpha: 0.3),
                             shape: BoxShape.circle,
                           ),
                           child: Text(

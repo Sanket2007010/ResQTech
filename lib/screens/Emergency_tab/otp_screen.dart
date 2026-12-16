@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:emergency_alert_app/screens/Emergency_tab/profileSetup_screen.dart';
+import 'package:emergency_alert_app/screens/Emergency_tab/profile_setup_screen.dart';
 import 'package:emergency_alert_app/screens/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -7,7 +7,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 class OTPScreen extends StatefulWidget {
   final String verificationId;
 
-  OTPScreen({required this.verificationId});
+  const OTPScreen({super.key, required this.verificationId});
 
   @override
   State<OTPScreen> createState() => _OTPScreenState();

@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:emergency_alert_app/screens/Learning_tab/AdventureDetailPage.dart';
+import 'package:emergency_alert_app/screens/Learning_tab/adventure_detail_page.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -84,7 +84,7 @@ class _LearningPageState extends State<LearningPage> {
                       child: Icon(
                         Icons.security,
                         size: 150,
-                        color: Colors.white.withOpacity(0.1),
+                        color: Colors.white.withValues(alpha: 0.1),
                       ),
                     ),
                     Center(
@@ -106,7 +106,7 @@ class _LearningPageState extends State<LearningPage> {
                           Text(
                             'Learn. Play. Stay Safe!',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.9),
+                              color: Colors.white.withValues(alpha: 0.9),
                               fontSize: 16,
                             ),
                           ),
@@ -162,7 +162,7 @@ class _LearningPageState extends State<LearningPage> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.orange.withOpacity(0.3),
+            color: Colors.orange.withValues(alpha: 0.3),
             blurRadius: 10,
             offset: Offset(0, 5),
           ),
@@ -187,7 +187,7 @@ class _LearningPageState extends State<LearningPage> {
                 Text(
                   'Complete fun missions to become a Safety Superhero! Each module is a new adventure waiting for you.',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 14,
                   ),
                 ),
@@ -198,7 +198,7 @@ class _LearningPageState extends State<LearningPage> {
           Container(
             padding: EdgeInsets.all(15),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
+              color: Colors.white.withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
             child: Icon(Icons.auto_awesome, size: 30, color: Colors.white),
@@ -269,8 +269,8 @@ class _LearningPageState extends State<LearningPage> {
                 height: 80,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: color.withOpacity(0.1),
-                  border: Border.all(color: color.withOpacity(0.3), width: 3),
+                  color: color.withValues(alpha: 0.1),
+                  border: Border.all(color: color.withValues(alpha: 0.3), width: 3),
                 ),
               ),
               Column(
@@ -330,7 +330,7 @@ class _LearningPageState extends State<LearningPage> {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: Colors.purple.withOpacity(0.1),
+            color: Colors.purple.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(
@@ -361,8 +361,8 @@ class _LearningPageState extends State<LearningPage> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  module.color.withOpacity(0.1),
-                  module.color.withOpacity(0.05),
+                  module.color.withValues(alpha: 0.1),
+                  module.color.withValues(alpha: 0.05),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -376,7 +376,7 @@ class _LearningPageState extends State<LearningPage> {
                   width: 60,
                   height: 60,
                   decoration: BoxDecoration(
-                    color: module.color.withOpacity(0.2),
+                    color: module.color.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(15),
                   ),
                   child: Center(
@@ -418,7 +418,7 @@ class _LearningPageState extends State<LearningPage> {
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: module.color.withOpacity(0.1),
+                                  color: module.color.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(

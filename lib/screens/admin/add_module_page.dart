@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class ManageModulesPage extends StatefulWidget {
-  const ManageModulesPage({Key? key}) : super(key: key);
+  const ManageModulesPage({super.key});
 
   @override
   State<ManageModulesPage> createState() => _ManageModulesPageState();
@@ -175,7 +175,7 @@ class _ManageModulesPageState extends State<ManageModulesPage> {
                   final mods = snap.data!.docs;
 
                   return DropdownButtonFormField<String>(
-                    value: _selectedModuleForContent,
+                    initialValue: _selectedModuleForContent,
                     decoration: InputDecoration(
                       labelText: "Select Module",
                       border: OutlineInputBorder(),
@@ -323,8 +323,9 @@ class _ManageModulesPageState extends State<ManageModulesPage> {
 
           final modules = snap.data!.docs;
 
-          if (modules.isEmpty)
+          if (modules.isEmpty) {
             return Center(child: Text("No modules added yet"));
+          }
 
           return ListView(
             children: modules.map((m) => _moduleTile(m)).toList(),

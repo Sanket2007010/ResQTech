@@ -80,7 +80,7 @@ class _AddModuleContentPageState extends State<AddModuleContentPage> {
                 final modules = snapshot.data!.docs;
 
                 return DropdownButtonFormField(
-                  value: selectedModule,
+                  initialValue: selectedModule,
                   decoration: InputDecoration(
                     labelText: "Select Module",
                     border: OutlineInputBorder(),
