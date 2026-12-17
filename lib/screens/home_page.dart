@@ -70,7 +70,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.red.withOpacity(0.4),
+                            color: Colors.red.withValues(alpha: 0.4),
                             blurRadius: 15,
                             offset: const Offset(0, 8),
                           ),
@@ -98,7 +98,7 @@ class _HomePageState extends State<HomePage> {
                                     width: 70,
                                     height: 70,
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.2),
+                                      color: Colors.white.withValues(alpha: 0.2),
                                       shape: BoxShape.circle,
                                     ),
                                   ),
@@ -124,7 +124,7 @@ class _HomePageState extends State<HomePage> {
                               Text(
                                 'Demo record only — no emergency dispatch',
                                 style: TextStyle(
-                                  color: Colors.white.withOpacity(0.9),
+                                  color: Colors.white.withValues(alpha: 0.9),
                                   fontSize: 12,
                                 ),
                               ),
@@ -147,7 +147,7 @@ class _HomePageState extends State<HomePage> {
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withOpacity(0.1),
+                    color: Colors.grey.withValues(alpha: 0.1),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -163,7 +163,7 @@ class _HomePageState extends State<HomePage> {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.teal.withOpacity(0.1),
+                            color: Colors.teal.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
@@ -200,8 +200,9 @@ class _HomePageState extends State<HomePage> {
                               );
                             }
                             final contacts = snapshot.data?.docs ?? [];
-                            if (contacts.length >= 3)
+                            if (contacts.length >= 3) {
                               return const SizedBox.shrink();
+                            }
 
                             return Container(
                               decoration: BoxDecoration(
@@ -322,8 +323,8 @@ class _HomePageState extends State<HomePage> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                color.withOpacity(0.1),
-                color.withOpacity(0.05),
+                color.withValues(alpha: 0.1),
+                color.withValues(alpha: 0.05),
               ],
             ),
           ),
@@ -333,7 +334,7 @@ class _HomePageState extends State<HomePage> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.2),
+                  color: color.withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(icon, size: 24, color: color),
@@ -502,7 +503,7 @@ class _HomePageState extends State<HomePage> {
       if (user == null) throw Exception("User not logged in");
 
       Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
       );
 
       String address = await getAddressFromLatLng(
@@ -687,7 +688,7 @@ class _HomePageState extends State<HomePage> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.white.withValues(alpha: 0.8),
                           width: 2,
                         ),
                         boxShadow: [
@@ -738,7 +739,7 @@ class _HomePageState extends State<HomePage> {
                             _userData!['email'] ?? 'No Email',
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.white.withOpacity(0.9),
+                              color: Colors.white.withValues(alpha: 0.9),
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -774,7 +775,7 @@ class _HomePageState extends State<HomePage> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.15),
+        color: Colors.white.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -869,7 +870,7 @@ class _HomePageState extends State<HomePage> {
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
           itemCount: contacts.length,
-          separatorBuilder: (_, __) => SizedBox(height: 8),
+          separatorBuilder: (_, _) => SizedBox(height: 8),
           itemBuilder: (context, index) {
             final contact = contacts[index] as Map<String, dynamic>;
 
@@ -1152,7 +1153,7 @@ class CurvedNavigationBar extends StatefulWidget {
   final Function(int) onTap;
 
   const CurvedNavigationBar({
-    Key? key,
+    super.key,
     required this.currentIndex,
     this.height = 65,
     required this.items,
@@ -1162,7 +1163,7 @@ class CurvedNavigationBar extends StatefulWidget {
     this.animationDuration = const Duration(milliseconds: 300),
     this.animationCurve = Curves.easeInOut,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   _CurvedNavigationBarState createState() => _CurvedNavigationBarState();
@@ -1235,7 +1236,7 @@ class _CurvedNavigationBarState extends State<CurvedNavigationBar>
                       child: GestureDetector(
                         onTap: () => widget.onTap(index),
                         behavior: HitTestBehavior.opaque,
-                        child: Container(
+                        child: SizedBox(
                           height: widget.height,
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -1254,7 +1255,7 @@ class _CurvedNavigationBarState extends State<CurvedNavigationBar>
                                   boxShadow: isActive
                                       ? [
                                           BoxShadow(
-                                            color: widget.activeColor.withOpacity(0.4),
+                                            color: widget.activeColor.withValues(alpha: 0.4),
                                             blurRadius: 8,
                                             offset: Offset(0, 3),
                                           ),
@@ -1392,10 +1393,10 @@ class SimpleCurvedNavigationBar extends StatelessWidget {
   final Function(int) onTap;
 
   const SimpleCurvedNavigationBar({
-    Key? key,
+    super.key,
     required this.currentIndex,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1440,7 +1441,7 @@ class SimpleCurvedNavigationBar extends StatelessWidget {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  color: isActive ? Colors.blue.withOpacity(0.1) : Colors.transparent,
+                  color: isActive ? Colors.blue.withValues(alpha: 0.1) : Colors.transparent,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -1488,7 +1489,7 @@ class NavButton extends StatelessWidget {
   final int index;
   final Widget child;
 
-  const NavButton({
+  const NavButton({super.key,
     required this.onTap,
     required this.position,
     required this.length,
@@ -1508,7 +1509,7 @@ class NavButton extends StatelessWidget {
         onTap: () {
           onTap(index);
         },
-        child: Container(
+        child: SizedBox(
           height: 75,
           child: Transform.translate(
             offset: Offset(0, difference < 1.0 / length ? verticalAlignment * 40 : 0),

@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class AddContactDialog extends StatefulWidget {
-  AddContactDialog({Key? key}) : super(key: key);
+  const AddContactDialog({super.key});
 
   @override
   _AddContactDialogState createState() => _AddContactDialogState();
@@ -76,7 +76,7 @@ class _AddContactDialogState extends State<AddContactDialog> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 20,
               offset: Offset(0, 10),
             ),

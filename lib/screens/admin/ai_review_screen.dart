@@ -4,7 +4,7 @@ class AIReviewScreen extends StatelessWidget {
   final String moduleName;
   final String reviewText;
 
-  const AIReviewScreen({
+  const AIReviewScreen({super.key,
     required this.moduleName,
     required this.reviewText,
   });
@@ -100,7 +100,7 @@ class AIReviewScreen extends StatelessWidget {
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 2),
                 ),
@@ -275,7 +275,7 @@ class AIReviewScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: color.withOpacity(0.2), width: 1),
+        border: Border.all(color: color.withValues(alpha: 0.2), width: 1),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -289,7 +289,7 @@ class AIReviewScreen extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(icon, size: 22, color: color),
@@ -311,7 +311,7 @@ class AIReviewScreen extends StatelessWidget {
                         subtitle,
                         style: TextStyle(
                           fontSize: 11,
-                          color: color.withOpacity(0.7),
+                          color: color.withValues(alpha: 0.7),
                         ),
                       ),
                     ],
@@ -323,7 +323,7 @@ class AIReviewScreen extends StatelessWidget {
 
             // Divider
             Divider(
-              color: color.withOpacity(0.2),
+              color: color.withValues(alpha: 0.2),
               height: 1,
             ),
             const SizedBox(height: 12),

@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 class AlertsListPage extends StatelessWidget {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
+  AlertsListPage({super.key});
+
   String formatTimestamp(Timestamp? timestamp) {
     if (timestamp == null) return 'No timestamp';
     final date = timestamp.toDate();

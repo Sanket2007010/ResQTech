@@ -78,7 +78,7 @@
 //               Container(
 //                 height: 12,
 //                 decoration: BoxDecoration(
-//                   color: Colors.white.withOpacity(0.3),
+//                   color: Colors.white.withValues(alpha: 0.3),
 //                   borderRadius: BorderRadius.circular(10),
 //                 ),
 //               ),
@@ -95,7 +95,7 @@
 //                   borderRadius: BorderRadius.circular(10),
 //                   boxShadow: [
 //                     BoxShadow(
-//                       color: Colors.orange.withOpacity(0.5),
+//                       color: Colors.orange.withValues(alpha: 0.5),
 //                       blurRadius: 4,
 //                       offset: Offset(0, 2),
 //                     ),
@@ -109,7 +109,7 @@
 //             'Step ${_currentStepIndex + 1} of ${widget.steps.length}',
 //             style: TextStyle(
 //               fontSize: 12,
-//               color: Colors.white.withOpacity(0.9),
+//               color: Colors.white.withValues(alpha: 0.9),
 //               fontWeight: FontWeight.w500,
 //             ),
 //           ),
@@ -129,7 +129,7 @@
 //             borderRadius: BorderRadius.circular(25),
 //             boxShadow: [
 //               BoxShadow(
-//                 color: Colors.black.withOpacity(0.1),
+//                 color: Colors.black.withValues(alpha: 0.1),
 //                 blurRadius: 15,
 //                 offset: Offset(0, 5),
 //               ),
@@ -197,9 +197,9 @@
 //     return Container(
 //       padding: EdgeInsets.all(12),
 //       decoration: BoxDecoration(
-//         color: color.withOpacity(0.1),
+//         color: color.withValues(alpha: 0.1),
 //         shape: BoxShape.circle,
-//         border: Border.all(color: color.withOpacity(0.3), width: 2),
+//         border: Border.all(color: color.withValues(alpha: 0.3), width: 2),
 //       ),
 //       child: Icon(icon, color: color, size: 30),
 //     );
@@ -312,7 +312,7 @@
 //             borderRadius: BorderRadius.circular(25),
 //             boxShadow: [
 //               BoxShadow(
-//                 color: Colors.blue.withOpacity(0.3),
+//                 color: Colors.blue.withValues(alpha: 0.3),
 //                 blurRadius: 10,
 //                 offset: Offset(0, 4),
 //               ),
@@ -468,7 +468,7 @@
 //         borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
 //         boxShadow: [
 //           BoxShadow(
-//             color: Colors.black.withOpacity(0.1),
+//             color: Colors.black.withValues(alpha: 0.1),
 //             blurRadius: 15,
 //             offset: Offset(0, -5),
 //           ),
@@ -621,8 +621,8 @@
 //                 begin: Alignment.topCenter,
 //                 end: Alignment.bottomCenter,
 //                 colors: [
-//                   Color(0xFFE3F2FD).withOpacity(0.3),
-//                   Color(0xFFF3E5F5).withOpacity(0.3),
+//                   Color(0xFFE3F2FD).withValues(alpha: 0.3),
+//                   Color(0xFFF3E5F5).withValues(alpha: 0.3),
 //                 ],
 //               ),
 //             ),
@@ -638,7 +638,7 @@
 //                       begin: Alignment.topLeft,
 //                       end: Alignment.bottomRight,
 //                       colors: [
-//                         widget.moduleColor.withOpacity(0.9),
+//                         widget.moduleColor.withValues(alpha: 0.9),
 //                         widget.moduleColor,
 //                       ],
 //                     ),
@@ -647,7 +647,7 @@
 //                     ),
 //                     boxShadow: [
 //                       BoxShadow(
-//                         color: widget.moduleColor.withOpacity(0.4),
+//                         color: widget.moduleColor.withValues(alpha: 0.4),
 //                         blurRadius: 15,
 //                         offset: Offset(0, 5),
 //                       ),

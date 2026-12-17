@@ -1,6 +1,5 @@
 // ignore_for_file: use_key_in_widget_constructors
 
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +18,6 @@ class _QuizPageState extends State<QuizPage> {
   List<Map<String, dynamic>> questions = [];
   Map<int, int> selectedAnswers = {};
   bool loading = true;
-
 
   @override
   void initState() {
@@ -113,9 +111,7 @@ class _QuizPageState extends State<QuizPage> {
         title: Text("Quiz Completed!"),
         content: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            Text("Your Score: $score%"),
-          ],
+          children: [Text("Your Score: $score%")],
         ),
         actions: [
           TextButton(
@@ -168,16 +164,23 @@ class _QuizPageState extends State<QuizPage> {
                         ),
                         SizedBox(height: 10),
 
-                        ...List.generate(q["options"].length, (i) {
-                          return RadioListTile(
-                            title: Text(q["options"][i]),
-                            value: i,
-                            groupValue: selectedAnswers[index],
-                            onChanged: (val) {
-                              setState(() => selectedAnswers[index] = val!);
-                            },
-                          );
-                        }),
+                        RadioGroup<int>(
+                          groupValue: selectedAnswers[index],
+                          onChanged: (value) {
+                            if (value != null) {
+                              setState(() => selectedAnswers[index] = value);
+                            }
+                          },
+                          child: Column(
+                            children: List.generate(
+                              q["options"].length,
+                              (i) => RadioListTile<int>(
+                                title: Text(q["options"][i]),
+                                value: i,
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),

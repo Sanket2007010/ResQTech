@@ -213,6 +213,8 @@ class FirstAidScreen extends StatelessWidget {
     },
   ];
 
+  FirstAidScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -228,7 +230,7 @@ class FirstAidScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Colors.redAccent.withOpacity(0.1), Colors.white],
+            colors: [Colors.redAccent.withValues(alpha: 0.1), Colors.white],
           ),
         ),
         child: Column(
@@ -257,7 +259,7 @@ class FirstAidScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(15),
                     ),
                     elevation: 4,
-                    shadowColor: topic['color'].withOpacity(0.3),
+                    shadowColor: topic['color'].withValues(alpha: 0.3),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(15),
                       onTap: () {
@@ -275,7 +277,7 @@ class FirstAidScreen extends StatelessWidget {
                             Container(
                               padding: EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: topic['color'].withOpacity(0.2),
+                                color: topic['color'].withValues(alpha: 0.2),
                                 shape: BoxShape.circle,
                               ),
                               child: Icon(topic['icon'], color: topic['color'], size: 28),
@@ -355,11 +357,11 @@ class FirstAidScreen extends StatelessWidget {
 class FirstAidDetailScreen extends StatelessWidget {
   final Map<String, dynamic> topic;
 
-  const FirstAidDetailScreen({Key? key, required this.topic}) : super(key: key);
+  const FirstAidDetailScreen({super.key, required this.topic});
 
 
   void _shareContent(String title, String content) {
-  Share.share('$title\n\n$content');
+  SharePlus.instance.share(ShareParams(text: '$title\n\n$content'));
 }
 
 void _makePhoneCall(BuildContext context,String phoneNumber) async {
@@ -392,7 +394,7 @@ void _makePhoneCall(BuildContext context,String phoneNumber) async {
             Container(
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: topic['color'].withOpacity(0.1),
+                color: topic['color'].withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(

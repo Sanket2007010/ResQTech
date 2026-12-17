@@ -1,7 +1,7 @@
 // ignore_for_file: prefer_const_constructors, unnecessary_cast
 import 'package:emergency_alert_app/screens/admin/teacher_dashboard.dart';
 import 'package:emergency_alert_app/screens/Emergency_tab/auth_screen.dart';
-import 'package:emergency_alert_app/screens/Emergency_tab/profileSetup_screen.dart';
+import 'package:emergency_alert_app/screens/Emergency_tab/profile_setup_screen.dart';
 import 'package:emergency_alert_app/screens/home_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -12,15 +12,27 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
     runApp(MyApp());
   } catch (_) {
-    runApp(const MaterialApp(home: Scaffold(body: Center(child: Text(
-      'Connected mode is not configured. Run lib/main.dart for the offline demo.')))));
+    runApp(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: Text(
+              'Connected mode is not configured. Run lib/main.dart for the offline demo.',
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -35,6 +47,7 @@ class MyApp extends StatelessWidget {
 /// Widget that decides where to send the user at startup.
 /// Shows a loading indicator while it fetches the Firestore user doc.
 class StartDecider extends StatefulWidget {
+  const StartDecider({super.key});
   @override
   _StartDeciderState createState() => _StartDeciderState();
 }
