@@ -1,3 +1,6 @@
+import '../mesh/mesh_page.dart';
+import '../planner/plan_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import '../../screens/Emergency_tab/hospital_screen.dart';
 import '../../services/external_link.dart';
@@ -9,9 +12,10 @@ class Dashboard extends StatefulWidget {
     super.key,
     required this.history,
     required this.openHistory,
+    required this.openRadar,
   });
   final HistoryController history;
-  final VoidCallback openHistory;
+  final VoidCallback openHistory, openRadar;
   @override
   State<Dashboard> createState() => _DashboardState();
 }
@@ -190,6 +194,79 @@ class _DashboardState extends State<Dashboard> {
                 ),
               ),
               StorageNotice(history),
+              const SizedBox(height: 16),
+              Text(
+                'Response tools',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 10),
+              LayoutBuilder(
+                builder: (context, c) {
+                  final tools = [
+                    (
+                      Icons.radar,
+                      'ResQ Radar',
+                      'USGS earthquakes',
+                      widget.openRadar,
+                    ),
+                    (
+                      Icons.inventory_2_outlined,
+                      'Relief planner',
+                      'Stock & camp requests',
+                      () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => PlanPage(SharedPreferencesAsync()),
+                          ),
+                        );
+                      },
+                    ),
+                    (
+                      Icons.hub_outlined,
+                      'ResQ Mesh',
+                      'Network simulator',
+                      () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const MeshPage()),
+                        );
+                      },
+                    ),
+                  ];
+                  return Wrap(
+                    spacing: 12,
+                    runSpacing: 10,
+                    children: [
+                      for (final t in tools)
+                        SizedBox(
+                          width: c.maxWidth >= 780
+                              ? (c.maxWidth - 26) / 3
+                              : c.maxWidth,
+                          child: Card(
+                            child: ListTile(
+                              leading: Icon(
+                                t.$1,
+                                color: theme.colorScheme.primary,
+                              ),
+                              title: Text(
+                                t.$2,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              subtitle: Text(t.$3),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: t.$4,
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
               const SizedBox(height: 16),
               Card(
                 child: ListTile(

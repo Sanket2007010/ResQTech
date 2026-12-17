@@ -2,9 +2,23 @@
 
 [GitHub Pages demo](https://sanket2007010.github.io/ResQTech/) · [Architecture and audit](ARCHITECTURE.md) · [Changes](CHANGELOG.md)
 
-ResQTech is a Flutter portfolio project for practicing emergency reporting and earthquake preparedness. This branch implements the first development milestone. The public demo follows the deployed main branch and may differ from these screenshots.
+ResQTech is a Flutter portfolio project for practicing emergency reporting and earthquake preparedness. This branch adds earthquake data, resource planning and network simulation to the standalone app. The public demo follows the deployed main branch and may differ from these screenshots.
 
 **Educational simulation only. No messages, dispatch, location collection or emergency service integration.**
+
+## Response tools
+
+| Tool | Demonstration | Engineering focus |
+|---|---|---|
+| ResQ Radar | Fetch a weekly catalog, filter by place, interval and magnitude, then tap a marker for details. | HTTP, GeoJSON validation, offline caching and interactive geospatial rendering |
+| Relief planner | Load an example or enter requests for three camps. Save locally and export nine allocation rows. | Integer allocation under constraints and CSV sharing |
+| ResQ Mesh | Change relay connections while advancing a packet one step at a time. | Discrete event simulation, duplicate suppression and return receipts |
+
+![Radar showing a cached USGS catalog](docs/radar.png)
+
+Radar uses the [USGS GeoJSON summary feed](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) on demand. The timestamp belongs to the source. The screenshot records one snapshot and does not update. The bundled coastline comes from [Natural Earth 1:110m land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson). Map rendering uses flutter_map and latlong2. No tile service or GPS permission is needed. Opening an OpenStreetMap or USGS link sends the selected event location or ID to that site.
+
+See the [project demonstration guide](docs/DEMO.md) for experiments, expected results and limitations.
 
 ## Try the standalone app
 
@@ -28,6 +42,10 @@ flowchart LR
   App[Flutter Material app] --> Dashboard
   App --> Lesson[Team 20 lesson and quiz]
   App --> History
+  App --> Radar --> USGS[USGS weekly catalog]
+  Radar --> Local
+  Dashboard --> Planner[Relief planner] --> Local
+  Dashboard --> Mesh[Mesh simulator]
   Dashboard --> Controller[HistoryController]
   History --> Controller
   Controller --> Repo[HistoryRepository]
@@ -72,7 +90,7 @@ Keep GitHub Pages configured to use GitHub Actions. After review and approval, m
 
 Preferences hold small, non-sensitive practice logs. They can be cleared and are unsuitable for confidential data or critical delivery. Simultaneous tabs may overwrite each other's changes. Web cold starts can require connectivity. Android device behavior and live Pages deployment need independent verification.
 
-Next priorities are the full dashboard redesign, cached USGS radar, consent-based reporting and passport, branching training, command tools and an optional backend. Mesh, image assessment, family check-ins and additional languages remain planned. No live data or delivery is simulated as confirmed.
+Future work includes consent-based reporting and passport, branching training, a connected command center, physical peer networking, image assessment, family check-ins and additional languages. The current simulator sends no packets to real devices. The planner has no connection to real camps.
 
 
 ## Credits and licensing

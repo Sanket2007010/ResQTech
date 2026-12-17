@@ -64,6 +64,8 @@ dependencies:
 
   http: ^1.2.0
   shared_preferences: 2.5.3
+  flutter_map: 8.2.1
+  latlong2: 0.9.1
 
 
 
@@ -87,6 +89,7 @@ flutter:
   assets:
     - assets/google_logo.png
     - assets/logo.jpg
+    - assets/land.json
     - assets/AI_bot.json
 
   # The following line ensures that the Material Icons font is

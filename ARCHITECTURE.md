@@ -41,3 +41,11 @@ Use a separate Express service with MongoDB, REST and Socket.IO. Keep MongoDB co
 Use client-generated idempotency keys for retries. Draft and queued states stay local. Submitted requires a persisted server receipt and acknowledged requires a distinct authorized responder event. Neither state proves emergency dispatch. Do not migrate practice logs into real reports. Design separate protected storage and consent flows before accepting location or identity data.
 
 Future Android peer transport needs physical devices for permission denial, discovery, disconnection, reconnect, duplicate forwarding, expiry and acknowledgement tests. Keep browser simulations isolated from device traffic.
+
+## Radar, relief planning and mesh experiments
+
+RadarRepository accepts an injectable HTTP function. The app first loads the cached GeoJSON under resqtech.usgs.week.v1. A manual refresh has a 15-second timeout. It validates the collection, count and earthquake coordinates, deduplicates by source ID, and sorts by event time. Older snapshots are rejected when a newer generation time is known. Storage errors keep a valid new response in memory. A malformed event can reject the entire update. Filtering uses source time so a cached weekly view remains reproducible. Loading n events takes O(n log n) time and O(n) space. The bundled low-resolution land polygons are decoded once per process.
+
+SupplyPlan stores three integer rows under resqtech.supply.v1. Each row holds stock followed by three requests. For total demand D exceeding stock S, camp i initially receives floor(S × demand[i] / D). Sort the remainders descending, breaking ties by camp order, then assign one extra unit to each leading camp until stock runs out. When demand fits, all requests are filled. The general algorithm takes O(c log c) time and O(c) space for c camps. The tests check conservation and per-camp limits on 1,000 seeded cases.
+
+MeshLab advances a four-node undirected graph synchronously. A snapshot of holders prevents multiple hops within one step. Each node accepts a given packet or receipt once. Multiple same-step arrivals count as duplicates. The receipt can return along a different route. A six-step lifetime bounds forwarding. Each tick scans O(E) links and snapshots O(V) holders. The trace is in memory only.

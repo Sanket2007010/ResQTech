@@ -1,3 +1,5 @@
+import 'features/radar/radar.dart';
+import 'features/radar/radar_page.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'features/history/history.dart';
@@ -20,11 +22,14 @@ class MyApp extends StatefulWidget {
 class _AppState extends State<MyApp> {
   late final history = HistoryController(widget.repository)..load();
   int tab = 0;
+  bool radarOpened = false;
+  late final radar = RadarRepository(SharedPreferencesAsync());
   ThemeMode mode = ThemeMode.system;
   static const sections = [
     ('Emergency', Icons.shield_outlined),
     ('Learning', Icons.school_outlined),
     ('History', Icons.history_rounded),
+    ('Radar', Icons.radar),
   ];
   @override
   void dispose() {
@@ -71,7 +76,10 @@ class _AppState extends State<MyApp> {
       builder: (context) {
         final wide = MediaQuery.sizeOf(context).width >= 940;
         final dark = Theme.of(context).brightness == Brightness.dark;
-        void select(int value) => setState(() => tab = value);
+        void select(int value) => setState(() {
+          tab = value;
+          if (value == 3) radarOpened = true;
+        });
         return Scaffold(
           appBar: AppBar(
             title: const Row(
@@ -136,9 +144,11 @@ class _AppState extends State<MyApp> {
                           Dashboard(
                             history: history,
                             openHistory: () => select(2),
+                            openRadar: () => select(3),
                           ),
                           const Lesson(),
                           HistoryPage(history: history),
+                          if (radarOpened) RadarPage(radar),
                         ],
                       ),
                     ),
